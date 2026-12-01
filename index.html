@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="A data analytics project exploring university attendance and assessment performance across academic programmes.">
+  <title>University Attendance &amp; Assessment | Data Pipeline</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #101827;
+      color: #e8edf5;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --muted: #9ba9bd;
+      --line: #2a3749;
+      --accent: #70e1c1;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(ellipse at 80% 0%, rgb(33 91 91 / 22%), transparent 36rem),
+        #101827;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      width: min(1080px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 26px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      font-size: .9rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
+    .brand span { color: var(--accent); }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      max-width: 760px;
+      padding: 88px 0 64px;
+    }
+
+    h1 {
+      margin: 16px 0;
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      line-height: 1.03;
+      letter-spacing: -.055em;
+    }
+
+    .hero p, .section-intro {
+      max-width: 660px;
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.75;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #182436;
+      text-decoration: none;
+      font-size: .92rem;
+      font-weight: 650;
+    }
+
+    .button.primary {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #0c2020;
+    }
+
+    .button:hover { filter: brightness(1.08); }
+    .button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+    section { padding: 38px 0 56px; }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      letter-spacing: -.03em;
+    }
+
+    .section-intro { margin: 12px 0 28px; font-size: 1rem; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .card, .chart-panel {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgb(24 36 54 / 75%);
+    }
+
+    .card { padding: 22px; }
+    .card h3 { margin: 0 0 18px; font-size: 1rem; }
+    .metric { font-size: 2rem; font-weight: 750; letter-spacing: -.05em; }
+    .metric-label { margin-top: 3px; color: var(--muted); font-size: .82rem; }
+    .attendance { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
+
+    .chart-panel { margin-top: 16px; padding: 24px; }
+    .chart-title { margin: 0 0 24px; color: var(--muted); font-size: .9rem; }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 112px 1fr 54px;
+      align-items: center;
+      gap: 14px;
+      margin: 18px 0;
+      font-size: .88rem;
+    }
+
+    .track { height: 10px; overflow: hidden; border-radius: 10px; background: #29384b; }
+    .bar { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #39bfa3, #91efd0); }
+    .bar-value { text-align: right; font-variant-numeric: tabular-nums; }
+
+    .note {
+      margin-top: 24px;
+      padding: 16px 18px;
+      border-left: 3px solid var(--accent);
+      background: rgb(112 225 193 / 7%);
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.65;
+    }
+
+    footer {
+      margin-top: 20px;
+      padding: 24px 0 36px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    @media (max-width: 680px) {
+      .hero { padding: 64px 0 38px; }
+      .cards { grid-template-columns: 1fr; }
+      .card { padding: 20px; }
+      .bar-row { grid-template-columns: 94px 1fr 48px; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><span>DATA</span> PIPELINE</div>
+      <div class="eyebrow">Data Analytics I</div>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div class="eyebrow">University attendance &amp; assessment</div>
+        <h1>Turning student data into useful insight.</h1>
+        <p>
+          This project brings attendance and assessment records together to explore
+          how participation and academic performance vary across three programmes.
+          It covers data cleaning, validation, analysis, visualisation, and recommendations.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="sma3242groupwork/Q1_Programme_Summary.csv">View programme summary</a>
+          <a class="button" href="GROUP%206%20Data%20Pipeline.ipynb">Explore the notebook</a>
+        </div>
+      </div>
+
+      <section aria-labelledby="results-heading">
+        <div class="eyebrow">At a glance</div>
+        <h2 id="results-heading">Programme results</h2>
+        <p class="section-intro">
+          Average final marks and attendance percentages from the cleaned programme summary.
+        </p>
+
+        <div class="cards">
+          <article class="card">
+            <h3>Data Science</h3>
+            <div class="metric">59.9<span aria-hidden="true">/100</span></div>
+            <div class="metric-label">Mean final mark</div>
+            <div class="attendance">
+              <div class="metric">71.0%</div>
+              <div class="metric-label">Mean attendance</div>
+            </div>
+          </article>
+          <article class="card">
+            <h3>Mathematics</h3>
+            <div class="metric">60.7<span aria-hidden="true">/100</span></div>
+            <div class="metric-label">Mean final mark</div>
+            <div class="attendance">
+              <div class="metric">69.9%</div>
+              <div class="metric-label">Mean attendance</div>
+            </div>
+          </article>
+          <article class="card">
+            <h3>Statistics</h3>
+            <div class="metric">62.9<span aria-hidden="true">/100</span></div>
+            <div class="metric-label">Mean final mark</div>
+            <div class="attendance">
+              <div class="metric">68.1%</div>
+              <div class="metric-label">Mean attendance</div>
+            </div>
+          </article>
+        </div>
+
+        <div class="chart-panel" role="img" aria-label="Bar chart comparing mean final marks: Data Science 59.9, Mathematics 60.7, Statistics 62.9 out of 100.">
+          <p class="chart-title">Mean final mark by programme · out of 100</p>
+          <div class="bar-row">
+            <span>Data Science</span>
+            <div class="track"><div class="bar" style="width:59.9%"></div></div>
+            <span class="bar-value">59.9</span>
+          </div>
+          <div class="bar-row">
+            <span>Mathematics</span>
+            <div class="track"><div class="bar" style="width:60.7%"></div></div>
+            <span class="bar-value">60.7</span>
+          </div>
+          <div class="bar-row">
+            <span>Statistics</span>
+            <div class="track"><div class="bar" style="width:62.9%"></div></div>
+            <span class="bar-value">62.9</span>
+          </div>
+        </div>
+
+        <div class="note">
+          <strong>How to read this:</strong> These are descriptive summaries, not evidence that
+          attendance causes higher marks. Records with missing or invalid assessment marks are
+          excluded from performance calculations; unusual values are retained for review.
+          The dataset is synthetic.
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Data pipeline project · Attendance and assessment analysis · Synthetic data
+    </footer>
+  </div>
+</body>
+</html>
